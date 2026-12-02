@@ -1,4 +1,24 @@
+# Python
 .venv/
+venv/
 __pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Gizli bilgiler: asla commit etmeyin
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+# Yerel veri ve loglar
 cinemabot.db
 var/log/*.log*
+
+# Editör ve işletim sistemi dosyaları
+.DS_Store
+.vscode/
+.idea/
+tempCodeRunnerFile.py
+notes.txt

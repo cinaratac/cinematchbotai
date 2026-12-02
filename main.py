@@ -57,12 +57,11 @@ logger = logging.getLogger(__name__)
 # aşağıdaki kod onu otomatik kullanır.
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 
-# Sadece saf yerel geliştirme + ngrok ile test ederken kullanılan yedek adres.
-_LOCAL_NGROK_FALLBACK = "https://unlit-wildfire-problem.ngrok-free.dev"
+# Yerel geliştirmede ngrok adresini PUBLIC_BASE_URL ortam değişkeniyle verin.
 PUBLIC_BASE_URL = (
     os.environ.get("RENDER_EXTERNAL_URL")
     or os.environ.get("PUBLIC_BASE_URL")
-    or _LOCAL_NGROK_FALLBACK
+    or ""
 )
 
 bot = telebot.TeleBot(TOKEN, threaded=False) if TOKEN else None
@@ -87,6 +86,12 @@ def _register_webhook():
         logger.warning(
             "Telegram botu devre disi; yalnizca API aktif.",
             extra={"event": "telegram_disabled"},
+        )
+        return
+    if not PUBLIC_BASE_URL:
+        logger.warning(
+            "PUBLIC_BASE_URL tanimli degil; Telegram webhook ayarlanmadi.",
+            extra={"event": "telegram_webhook_skipped"},
         )
         return
     try:
