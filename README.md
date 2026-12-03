@@ -186,6 +186,7 @@ python -m unittest discover -p "test_*.py"
 
 ## Dokümanlar
 
+- [MovieLens kullanım rehberi](docs/MOVIELENS.md)
 - [Niyet / sonuç sistemi](docs/OUTCOME_SYSTEM.md)
 - [Gözlemlenebilirlik](docs/OBSERVABILITY.md)
 - [Firestore optimizasyonları](docs/FIRESTORE_OPTIMIZATIONS.md)
